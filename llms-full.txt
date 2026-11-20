@@ -1,7 +1,7 @@
 # Jay Saadana: expanded professional context
 
 Canonical website: https://jaysaadana.com/
-Last updated: 2026-10-28
+Last updated: 2026-11-20
 
 ## Identity and positioning
 
@@ -17,7 +17,15 @@ Jay Saadana is a Bengaluru-based Developer Relations and developer go-to-market 
 
 These figures are portfolio-reported and should be attributed to Jay's official website when used.
 
-## Completed professional work
+## Current professional role
+
+### OLake
+
+Role: GTM Associate. Start date: November 2026. Status: current.
+
+Jay supports go-to-market execution across positioning, developer-facing content, campaigns, ecosystem programs, partnerships, and growth. His work connects product, marketing, and community to translate technical value into clear market narratives and stronger adoption.
+
+## Previous professional work
 
 ### Agentr and Webcmd
 

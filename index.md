@@ -4,6 +4,10 @@ Jay Saadana is a Bengaluru-based Developer Relations and developer go-to-market 
 
 Official website: https://jaysaadana.com/
 
+## Current role
+
+- OLake, GTM Associate, November 2026 to present. Jay supports go-to-market execution across positioning, developer-facing content, campaigns, ecosystem programs, partnerships, and growth.
+
 ## Focused profiles
 
 - [Developer Relations](https://jaysaadana.com/developer-relations.html)
@@ -12,7 +16,7 @@ Official website: https://jaysaadana.com/
 - [Speaking and events](https://jaysaadana.com/speaking.html)
 - [About Jay Saadana](https://jaysaadana.com/about-jay-saadana.html)
 
-## Completed roles
+## Previous roles
 
 - Agentr, Head of Developer Growth, 3 months. Built the developer ecosystem around Webcmd through community, education, partnerships, developer-experience improvements, and hands-on support for teams building web-enabled AI agents.
 - Daytona, Community Pacer, 2 years. Built India-facing developer GTM across community awareness, workshops, university relationships, product education, open source, AI, and ecosystem partnerships.
