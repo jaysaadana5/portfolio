@@ -15,8 +15,8 @@ Official website: https://jaysaadana.com/
 - [DevRel and developer GTM case studies](https://jaysaadana.com/case-studies.html)
 - [Speaking and events](https://jaysaadana.com/speaking.html)
 - [About Jay Saadana](https://jaysaadana.com/about-jay-saadana.html)
-- [Blog](https://jaysaadana.com/blog.html)
-- [Iceberg Snapshot Expiration and Time Travel](https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html)
+- [Blog](https://jaysaadana.com/blog/)
+- [Iceberg Snapshot Expiration and Time Travel](https://jaysaadana.com/blog/apache-iceberg-snapshot-expiration-time-travel/)
 
 ## Previous roles
 

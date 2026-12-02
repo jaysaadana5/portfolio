@@ -1,101 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Iceberg Snapshot Expiration and Time Travel | Jay Saadana</title>
-  <meta name="description" content="See which Iceberg snapshots you can still query after expiration, how tags preserve a version, and why deleting a snapshot may not free data files.">
-  <link rel="canonical" href="https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="author" content="Jay Saadana">
-  <meta property="og:type" content="article"><meta property="og:url" content="https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html">
-  <meta property="og:title" content="Iceberg Snapshot Expiration: What Can You Still Time Travel To?">
-  <meta property="og:description" content="See which Iceberg snapshots you can still query after expiration, how tags preserve a version, and why deleting a snapshot may not free data files.">
-  <meta property="og:image" content="https://jaysaadana.com/jay-saadana-social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jay Saadana, Developer Relations and Developer GTM"><meta property="article:published_time" content="2026-12-02"><meta property="article:author" content="Jay Saadana"><meta property="article:section" content="Data infrastructure">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@jaysaadana"><meta name="twitter:title" content="Iceberg Snapshot Expiration: What Can You Still Time Travel To?"><meta name="twitter:description" content="See which Iceberg snapshots you can still query after expiration, how tags preserve a version, and why deleting a snapshot may not free data files."><meta name="twitter:image" content="https://jaysaadana.com/jay-saadana-social-preview.png">
-
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html"},"headline":"Iceberg Snapshot Expiration: What Can You Still Time Travel To?","description":"See which Iceberg snapshots you can still query after expiration, how tags preserve a version, and why deleting a snapshot may not free data files.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","@id":"https://jaysaadana.com/#jay-saadana","name":"Jay Saadana","url":"https://jaysaadana.com/"},"publisher":{"@type":"Person","@id":"https://jaysaadana.com/#jay-saadana","name":"Jay Saadana"},"image":"https://jaysaadana.com/jay-saadana-social-preview.png","articleSection":"Data infrastructure","keywords":["Apache Iceberg","snapshot expiration","time travel","data infrastructure","OLake Fusion"]},{"@type":"FAQPage","@id":"https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html#faq","mainEntity":[{"@type":"Question","name":"Can you time travel to an expired Iceberg snapshot?","acceptedAnswer":{"@type":"Answer","text":"No. An expired snapshot ID is no longer a time-travel target in the current table metadata."}},{"@type":"Question","name":"Can an Iceberg tag preserve a snapshot?","acceptedAnswer":{"@type":"Answer","text":"Yes. An active tag can preserve one specific snapshot without preserving every version between it and the current snapshot."}},{"@type":"Question","name":"Does expiring an Iceberg snapshot always delete data files?","acceptedAnswer":{"@type":"Answer","text":"No. Snapshot expiration deletes only files that no surviving snapshot needs, so removing a historical version may not immediately reclaim storage."}},{"@type":"Question","name":"How should you choose an Iceberg retention policy?","acceptedAnswer":{"@type":"Answer","text":"Start with the versions you may need to replay after an incident. Use an age limit for a time window, a minimum snapshot count for recent versions, and tags for specific checkpoints."}}]}]}</script>
-<link rel="stylesheet" href="site.css?v=editorial-1">
-<link rel="stylesheet" href="journal.css?v=editorial-1">
-<script src="site.js?v=editorial-1" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iceberg Snapshot Expiration and Time Travel | Jay Saadana</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://jaysaadana.com/blog/apache-iceberg-snapshot-expiration-time-travel/">
+<meta http-equiv="refresh" content="0;url=/blog/apache-iceberg-snapshot-expiration-time-travel/">
+<script>location.replace("/blog/apache-iceberg-snapshot-expiration-time-travel/" + location.search + location.hash)</script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <nav class="site-nav wrap" aria-label="Main navigation">
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
-    <div class="site-links" id="site-links">
-      <a href="/">Home</a>
-      <a href="case-studies.html">Selected work</a>
-      <a href="about-jay-saadana.html">About</a>
-      <a href="blog.html">Writing</a>
-      <a href="/#experience">Experience</a>
-      <a class="nav-contact" href="mailto:jaysaadana@gmail.com">Let’s talk</a>
-    </div>
-  </nav>
-</header>
-  <main id="main"><article>
-    <header class="article-head"><div class="article-shell"><div class="breadcrumbs"><a href="/">Home</a> / <a href="blog.html">Blog</a> / Iceberg snapshot expiration</div><div class="eyebrow">Data infrastructure</div><h1>Iceberg Snapshot Expiration: What Can You Still Time Travel To?</h1><p class="lede">A practical guide to retained snapshots, tags, time-travel queries, and why expiration may not immediately reclaim storage.</p><div class="article-meta"><span><img src="jay-profile.webp" width="30" height="30" alt="">Jay Saadana</span><time datetime="2026-12-02">December 2, 2026</time><span>7 min read</span></div></div></header>
-    <div class="article-layout"><aside class="article-toc" aria-label="Article contents"><details class="toc-disclosure" open><summary>On this page</summary><nav><a href="#key-takeaways">Key takeaways</a><a href="#a-tag-can-leave-a-gap-in-your-history">A tag can leave a gap in your history</a><a href="#try-it-on-a-disposable-table">Try it on a disposable table</a><a href="#why-the-storage-bill-might-not-move">Why the storage bill might not move</a><a href="#pick-retention-by-asking-what-youll-need-to-replay">Pick retention by asking what you’ll need to replay</a><a href="#faq-title">Frequently asked questions</a><a href="#discussion-title">Comments</a></nav></details></aside><div class="article-body">
-      <p>A dashboard looks wrong after yesterday’s deploy. You have the snapshot ID from before the deploy, so you try a time-travel query. The ID is in your incident notes, but the table no longer recognizes it.</p>
-      <p>That’s the practical consequence of <strong>Apache Iceberg snapshot expiration</strong>: you can time travel to snapshots the table still retains, not to every snapshot ID you’ve ever recorded. A tag can preserve a specific version while untagged snapshots around it expire. And files used by a surviving snapshot can stay on disk even after an older snapshot disappears.</p>
-      <h2 id="key-takeaways">Key takeaways</h2><ul><li><strong>An expired snapshot ID is no longer a time-travel target</strong> in the current table metadata.</li><li>A retention policy can keep the latest snapshots even when they’re older than the cutoff.</li><li>An active tag can preserve one specific snapshot without preserving every version between it and today.</li><li>Expiring a snapshot deletes only files no surviving snapshot needs. A lower snapshot count doesn’t tell you how much storage you reclaimed.</li></ul>
-      <h2 id="a-tag-can-leave-a-gap-in-your-history">A tag can leave a gap in your history</h2>
-      <p>Suppose an <strong>orders</strong> table has three snapshots. S1 contains order 101. S2 adds order 102. S3 adds order 103 and is the current version. You tag S1 as <strong>before_release</strong>, then expire snapshots older than a cutoff that includes all three commits, with a minimum of one recent snapshot.</p>
-      <div class="table-scroll"><table><thead><tr><th>Snapshot</th><th>Rows visible at that version</th><th>Why it does or doesn’t survive</th></tr></thead><tbody><tr><td>S1</td><td>101</td><td>Kept by the active tag</td></tr><tr><td>S2</td><td>101, 102</td><td>Expires: older than the cutoff, no tag, outside the newest-one rule</td></tr><tr><td>S3</td><td>101, 102, 103</td><td>Kept as the current snapshot</td></tr></tbody></table></div>
-      <p>You can still query S1 and S3, but not S2. The version where exactly two orders were visible is gone as a time-travel target. Order 102 is still visible in S3. This is the difference between removing a historical table version and deleting a row from the current table. See <a href="https://iceberg.apache.org/docs/latest/spark-procedures/#expire_snapshots" rel="noopener noreferrer">Iceberg’s snapshot expiration procedure</a>.</p>
-      <h2 id="try-it-on-a-disposable-table">Try it on a disposable table</h2>
-      <p>This example uses Apache Spark with an Iceberg catalog and the Iceberg SQL extensions enabled. Replace <strong>lab</strong> with a configured test catalog. Use a fresh namespace or table with no other writers, maintenance jobs, or retention overrides. The results below are expected outcomes, not measurements from a live run.</p>
-      <pre><code>CREATE NAMESPACE IF NOT EXISTS lab.demo;
-
-CREATE TABLE lab.demo.orders_expiry (order_id BIGINT)
-USING iceberg;
-
-INSERT INTO lab.demo.orders_expiry VALUES (101);
-INSERT INTO lab.demo.orders_expiry VALUES (102);
-INSERT INTO lab.demo.orders_expiry VALUES (103);
-
-SELECT committed_at, snapshot_id, parent_id
-FROM lab.demo.orders_expiry.snapshots
-ORDER BY committed_at;</code></pre>
-      <p>Record the IDs of the first and second insert snapshots. If their timestamps tie, use <strong>parent_id</strong> to identify the order. In the next block, replace <strong>&lt;S1_ID&gt;</strong> and <strong>&lt;S2_ID&gt;</strong> with those numeric IDs, without angle brackets. Run the last query first if you want to verify that S2 returns orders 101 and 102 before expiration.</p>
-      <pre><code>ALTER TABLE lab.demo.orders_expiry
-CREATE TAG before_release AS OF VERSION &lt;S1_ID&gt;;
-
-SELECT * FROM lab.demo.orders_expiry
-VERSION AS OF 'before_release' ORDER BY order_id;
-
-SELECT * FROM lab.demo.orders_expiry
-VERSION AS OF &lt;S2_ID&gt; ORDER BY order_id;</code></pre>
-      <p>Now run cleanup <strong>only on this throwaway table</strong>. The future cutoff makes all three commits old enough to be considered. It is deliberately aggressive and is not a production retention setting.</p>
-      <pre><code>CALL lab.system.expire_snapshots(
-  table =&gt; 'demo.orders_expiry',
-  older_than =&gt; TIMESTAMP '2099-01-01 00:00:00',
-  retain_last =&gt; 1
-);
-
-SELECT committed_at, snapshot_id
-FROM lab.demo.orders_expiry.snapshots
-ORDER BY committed_at;
-
-SELECT * FROM lab.demo.orders_expiry
-VERSION AS OF 'before_release' ORDER BY order_id;
-
-SELECT * FROM lab.demo.orders_expiry ORDER BY order_id;</code></pre>
-      <p>Expect the snapshot listing to show S1 and S3. The tag query should still return order 101, and the current query should return all three orders. Run the S2 query again on its own: it should fail because the snapshot ID has expired. Iceberg’s <a href="https://iceberg.apache.org/docs/latest/spark-queries/" rel="noopener noreferrer">Spark query reference</a> covers the metadata tables and version selectors used here.</p>
-      <h2 id="why-the-storage-bill-might-not-move">Why the storage bill might not move</h2>
-      <p>This lab only appends rows, so the current snapshot still uses the files containing the earlier inserts. Expiring S2 can remove a version from the table’s history without freeing any data files from those inserts. A compaction or rewrite can make older data files eligible for deletion later, once no retained snapshot still points to them. <a href="https://iceberg.apache.org/docs/latest/maintenance/" rel="noopener noreferrer">Iceberg’s maintenance guide</a> covers how snapshot expiration differs from orphan-file cleanup.</p>
-      <h2 id="pick-retention-by-asking-what-youll-need-to-replay">Pick retention by asking what you’ll need to replay</h2>
-      <p>Start with a real incident: how far back would you need to look to explain a bad deploy or reproduce a report? An age limit gives you a time window. A minimum snapshot count keeps recent versions on a quiet table even if those commits are older than the window. A tag can hold a specific checkpoint, provided the tag itself is still retained. Review existing references before cleanup and test a time-travel query for each version you intend to keep. <a href="https://iceberg.apache.org/docs/latest/branching/" rel="noopener noreferrer">Iceberg’s branching and tagging guide</a> explains how reference retention works.</p>
-      <p>Disclosure: I work at OLake. If you manage cleanup through a UI, <a href="https://olake.io/docs/fusion/cleanup/configuration/" rel="noopener noreferrer">OLake Fusion’s cleanup settings</a> are one example of where you can set an age cutoff and a minimum snapshot count. The smaller retention count in the lab is specific to the Spark procedure example.</p>
-      <p>If a report broke tomorrow, which version would you actually need back: yesterday’s snapshot, the one before the last deploy, or the one used at month-end? That’s a better starting point for retention than picking an arbitrary number of days.</p>
-      <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details><summary>Can you time travel to an expired Iceberg snapshot?</summary><p>No. An expired snapshot ID is no longer a time-travel target in the current table metadata.</p></details><details><summary>Can an Iceberg tag preserve a snapshot?</summary><p>Yes. An active tag can preserve one specific snapshot without preserving every version between it and the current snapshot.</p></details><details><summary>Does expiring an Iceberg snapshot always delete data files?</summary><p>No. Snapshot expiration deletes only files that no surviving snapshot needs, so removing a historical version may not immediately reclaim storage.</p></details><details><summary>How should you choose an Iceberg retention policy?</summary><p>Start with the versions you may need to replay after an incident. Use an age limit for a time window, a minimum snapshot count for recent versions, and tags for specific checkpoints.</p></details></section>
-      <section class="discussion-box" aria-labelledby="discussion-title"><div class="eyebrow">Join the conversation</div><h2 id="discussion-title">Like, react, or leave a comment</h2><p>Share your Iceberg retention strategy, ask a question, or add your reaction directly below.</p><script src="https://giscus.app/client.js" data-repo="jaysaadana5/portfolio" data-repo-id="R_kgDORCF8XQ" data-category="General" data-category-id="DIC_kwDORCF8Xc4DMdTZ" data-mapping="number" data-term="2" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section>
-      <div class="article-footer"><a href="blog.html">Back to all articles</a><a href="developer-gtm.html">Developer GTM</a></div>
-    </div>
-  </div></article></main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Jay Saadana · Bengaluru, India</span><div class="footer-links"><a href="blog.html">Writing</a><a href="speaking.html">Speaking</a><a href="https://linkedin.com/in/jaysaadana" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:jaysaadana@gmail.com">Email</a></div></div></footer>
-</body>
+<body><p>This page moved to <a href="/blog/apache-iceberg-snapshot-expiration-time-travel/">/blog/apache-iceberg-snapshot-expiration-time-travel/</a>.</p></body>
 </html>
