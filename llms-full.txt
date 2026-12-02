@@ -74,6 +74,10 @@ Jay built and expanded the India developer community, organized ecosystem activa
 
 Full case studies: https://jaysaadana.com/case-studies.html
 
+## Published technical articles
+
+- Iceberg Snapshot Expiration: What Can You Still Time Travel To?: a practical guide to retained Apache Iceberg snapshots, tags, time-travel queries, retention policy, and storage reclamation. https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html
+
 ## Public profiles and evidence
 
 - Official portfolio: https://jaysaadana.com/

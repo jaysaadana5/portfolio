@@ -16,6 +16,7 @@ Official website: https://jaysaadana.com/
 - [Speaking and events](https://jaysaadana.com/speaking.html)
 - [About Jay Saadana](https://jaysaadana.com/about-jay-saadana.html)
 - [Blog](https://jaysaadana.com/blog.html)
+- [Iceberg Snapshot Expiration and Time Travel](https://jaysaadana.com/iceberg-snapshot-expiration-time-travel.html)
 
 ## Previous roles
 
