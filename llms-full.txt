@@ -72,7 +72,7 @@ Jay built and expanded the India developer community, organized ecosystem activa
 5. Drizz technical content: 30 published technical articles that translated product capabilities into developer education. Evidence: https://dev.to/drizzdev
 6. Agentr/Webcmd developer growth: community, education, partnerships, developer-experience feedback, and hands-on support around web infrastructure for AI agents.
 
-Full case studies: https://jaysaadana.com/case-studies.html
+Full case studies: https://jaysaadana.com/case-studies/
 
 ## Published technical articles
 

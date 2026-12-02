@@ -29,8 +29,8 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
     <div class="site-links" id="site-links">
       <a href="/">Home</a>
-      <a href="case-studies.html">Selected work</a>
-      <a href="about-jay-saadana.html">About</a>
+      <a href="/case-studies/">Selected work</a>
+      <a href="/about-jay-saadana/">About</a>
       <a href="/blog/">Writing</a>
       <a href="/#experience">Experience</a>
       <a class="nav-contact" href="mailto:jaysaadana@gmail.com">Let’s talk</a>
@@ -94,9 +94,9 @@ SELECT * FROM lab.demo.orders_expiry ORDER BY order_id;</code></pre>
       <p>If a report broke tomorrow, which version would you actually need back: yesterday’s snapshot, the one before the last deploy, or the one used at month-end? That’s a better starting point for retention than picking an arbitrary number of days.</p>
       <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details><summary>Can you time travel to an expired Iceberg snapshot?</summary><p>No. An expired snapshot ID is no longer a time-travel target in the current table metadata.</p></details><details><summary>Can an Iceberg tag preserve a snapshot?</summary><p>Yes. An active tag can preserve one specific snapshot without preserving every version between it and the current snapshot.</p></details><details><summary>Does expiring an Iceberg snapshot always delete data files?</summary><p>No. Snapshot expiration deletes only files that no surviving snapshot needs, so removing a historical version may not immediately reclaim storage.</p></details><details><summary>How should you choose an Iceberg retention policy?</summary><p>Start with the versions you may need to replay after an incident. Use an age limit for a time window, a minimum snapshot count for recent versions, and tags for specific checkpoints.</p></details></section>
       <section class="discussion-box" aria-labelledby="discussion-title"><div class="eyebrow">Join the conversation</div><h2 id="discussion-title">Like, react, or leave a comment</h2><p>Share your Iceberg retention strategy, ask a question, or add your reaction directly below.</p><script src="https://giscus.app/client.js" data-repo="jaysaadana5/portfolio" data-repo-id="R_kgDORCF8XQ" data-category="General" data-category-id="DIC_kwDORCF8Xc4DMdTZ" data-mapping="number" data-term="2" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script></section>
-      <div class="article-footer"><a href="/blog/">Back to all articles</a><a href="developer-gtm.html">Developer GTM</a></div>
+      <div class="article-footer"><a href="/blog/">Back to all articles</a><a href="/developer-gtm/">Developer GTM</a></div>
     </div>
   </div></article></main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Jay Saadana · Bengaluru, India</span><div class="footer-links"><a href="/blog/">Writing</a><a href="speaking.html">Speaking</a><a href="https://linkedin.com/in/jaysaadana" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:jaysaadana@gmail.com">Email</a></div></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Jay Saadana · Bengaluru, India</span><div class="footer-links"><a href="/blog/">Writing</a><a href="/speaking/">Speaking</a><a href="https://linkedin.com/in/jaysaadana" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:jaysaadana@gmail.com">Email</a></div></div></footer>
 </body>
 </html>

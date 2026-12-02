@@ -10,11 +10,11 @@ Official website: https://jaysaadana.com/
 
 ## Focused profiles
 
-- [Developer Relations](https://jaysaadana.com/developer-relations.html)
-- [Developer GTM](https://jaysaadana.com/developer-gtm.html)
-- [DevRel and developer GTM case studies](https://jaysaadana.com/case-studies.html)
-- [Speaking and events](https://jaysaadana.com/speaking.html)
-- [About Jay Saadana](https://jaysaadana.com/about-jay-saadana.html)
+- [Developer Relations](https://jaysaadana.com/developer-relations/)
+- [Developer GTM](https://jaysaadana.com/developer-gtm/)
+- [DevRel and developer GTM case studies](https://jaysaadana.com/case-studies/)
+- [Speaking and events](https://jaysaadana.com/speaking/)
+- [About Jay Saadana](https://jaysaadana.com/about-jay-saadana/)
 - [Blog](https://jaysaadana.com/blog/)
 - [Iceberg Snapshot Expiration and Time Travel](https://jaysaadana.com/blog/apache-iceberg-snapshot-expiration-time-travel/)
 
@@ -33,12 +33,12 @@ The portfolio reports 5+ years of experience, 50K+ developers reached, 20+ hacka
 
 ## Case studies
 
-- [Social Summer of Code](https://jaysaadana.com/case-studies.html#ssoc): a multi-week open-source contribution program with 5K+ participants.
-- [Endless Domains community](https://jaysaadana.com/case-studies.html#endless): a 0-to-1 community system spanning ambassadors, events, universities, partnerships, and education.
-- [Daytona India developer GTM](https://jaysaadana.com/case-studies.html#daytona): regional market development through communities, workshops, universities, product education, and ecosystem partnerships.
-- [Quira growth and acquisition](https://jaysaadana.com/case-studies.html#quira): India-focused developer acquisition, community activation, and ambassador-program development.
-- [Drizz technical content](https://jaysaadana.com/case-studies.html#drizz): 30 published technical articles designed to turn product capabilities into useful developer education.
-- [Agentr and Webcmd developer growth](https://jaysaadana.com/case-studies.html#agentr): developer education, community, partnerships, feedback, and support around web infrastructure for AI agents.
+- [Social Summer of Code](https://jaysaadana.com/case-studies/#ssoc): a multi-week open-source contribution program with 5K+ participants.
+- [Endless Domains community](https://jaysaadana.com/case-studies/#endless): a 0-to-1 community system spanning ambassadors, events, universities, partnerships, and education.
+- [Daytona India developer GTM](https://jaysaadana.com/case-studies/#daytona): regional market development through communities, workshops, universities, product education, and ecosystem partnerships.
+- [Quira growth and acquisition](https://jaysaadana.com/case-studies/#quira): India-focused developer acquisition, community activation, and ambassador-program development.
+- [Drizz technical content](https://jaysaadana.com/case-studies/#drizz): 30 published technical articles designed to turn product capabilities into useful developer education.
+- [Agentr and Webcmd developer growth](https://jaysaadana.com/case-studies/#agentr): developer education, community, partnerships, feedback, and support around web infrastructure for AI agents.
 
 ## Public evidence
 
