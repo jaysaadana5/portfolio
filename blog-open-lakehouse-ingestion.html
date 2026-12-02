@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why Open Lakehouse Ingestion Needs an Open-Source Reset</title>
+  <meta name="description" content="A practical look at open-source data ingestion, Apache Iceberg, CDC, resumable syncs, and the architecture behind reliable modern lakehouses.">
+  <link rel="canonical" href="https://jaysaadana.com/blog-open-lakehouse-ingestion.html">
+  <meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Jay Saadana">
+  <meta property="og:type" content="article"><meta property="og:url" content="https://jaysaadana.com/blog-open-lakehouse-ingestion.html">
+  <meta property="og:title" content="Why Open Lakehouse Ingestion Needs an Open-Source Reset">
+  <meta property="og:description" content="What changes when ingestion is built around open formats, reliable CDC, resumable syncs, and operational control.">
+  <meta property="og:image" content="https://jaysaadana.com/jay-saadana-social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-11-30"><meta property="article:author" content="Jay Saadana">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@jaysaadana"><meta name="twitter:image" content="https://jaysaadana.com/jay-saadana-social-preview.png">
+  <link rel="stylesheet" href="authority.css?v=blog-1"><link rel="stylesheet" href="blog.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://jaysaadana.com/blog-open-lakehouse-ingestion.html#article","mainEntityOfPage":"https://jaysaadana.com/blog-open-lakehouse-ingestion.html","headline":"Why Open Lakehouse Ingestion Needs an Open-Source Reset","description":"A practical look at open-source data ingestion, Apache Iceberg, CDC, resumable syncs, and reliable modern lakehouses.","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","@id":"https://jaysaadana.com/#jay-saadana","name":"Jay Saadana"},"publisher":{"@type":"Person","@id":"https://jaysaadana.com/#jay-saadana","name":"Jay Saadana"},"image":"https://jaysaadana.com/jay-saadana-social-preview.png","about":["Open-source data ingestion","Apache Iceberg","Change Data Capture","Data lakehouse"]}</script>
+</head>
+<body>
+  <header><nav class="wrap"><a class="brand" href="/">JS.</a><div class="nav-links"><a href="blog.html">Blog</a><a href="developer-gtm.html">Developer GTM</a><a href="about-jay-saadana.html">About</a><a class="cta" href="mailto:jaysaadana@gmail.com">Contact</a></div></nav></header>
+  <main>
+    <article>
+      <header class="article-head"><div class="article-shell"><div class="breadcrumbs"><a href="/">Home</a> / <a href="blog.html">Blog</a> / Open lakehouse ingestion</div><div class="eyebrow">Open source · Data infrastructure</div><h1>Why open lakehouse ingestion needs an <em>open-source reset.</em></h1><p class="lede">The modern lakehouse promises open storage and flexible analytics. The ingestion layer should live up to the same standard.</p><div class="article-meta"><span>By Jay Saadana</span><span>30 November 2026</span><span>8 minute read</span></div></div></header>
+      <div class="article-shell article-body">
+        <p>For years, data teams have been forced to choose between convenience and control. Managed connectors make it easy to start, but the operational tradeoffs become clearer as volumes rise: unpredictable costs, opaque failure modes, platform lock-in, and pipelines that are difficult to inspect or tune.</p>
+        <p>Open table formats such as Apache Iceberg changed the storage layer. They gave teams a path toward interoperable tables, schema evolution, partition evolution, and multiple query engines reading the same data. But an open storage layer is only half the architecture. The system moving data into it must also be reliable, observable, and under the team’s control.</p>
+
+        <h2>The ingestion layer is part of the data product</h2>
+        <p>Ingestion is often treated as plumbing. In practice, it defines how fresh, complete, and trustworthy downstream analytics can be. A pipeline that silently misses changes or restarts a large snapshot from zero can turn an otherwise sound lakehouse into an operational liability.</p>
+        <p>A modern ingestion system needs more than a list of connectors. It should support full refreshes, incremental movement, change data capture, checkpoints, schema changes, and clear recovery behavior. These capabilities determine whether a pipeline is merely functional or genuinely production-ready.</p>
+
+        <h2>Four principles for an open ingestion stack</h2>
+        <h3>1. Open formats should remain open end to end</h3>
+        <p>If data lands in Apache Iceberg or Parquet, teams should be able to choose their catalog, object storage, and query engine without rebuilding the pipeline around a proprietary destination. Interoperability is not an optional feature. It is the reason to adopt an open lakehouse in the first place.</p>
+
+        <h3>2. Recovery should be designed, not improvised</h3>
+        <p>Long-running syncs fail for ordinary reasons: a network interruption, a source restart, a worker crash, or a deployment. Stateful and resumable pipelines can continue from a checkpoint instead of repeating hours of work. That reduces duplicate processing, recovery time, and pressure on operational databases.</p>
+
+        <h3>3. Scale needs control over parallelism</h3>
+        <p>Parallel reads can make large snapshots dramatically faster, but indiscriminate concurrency can overload a source. Good ingestion design lets teams tune connections and chunking for each workload, balancing speed against the safety of production systems.</p>
+
+        <h3>4. Schema change is a normal event</h3>
+        <p>Real databases evolve. Columns appear, types change, and nested structures grow. Pipelines should make these changes visible and handle supported evolution without forcing constant manual intervention.</p>
+
+        <div class="callout"><p><strong>A practical example:</strong> <a href="https://olake.io/" target="_blank" rel="noopener">OLake</a> is building an open-source ingestion and maintenance platform for Apache Iceberg and Parquet. Its <a href="https://olake.io/docs/" target="_blank" rel="noopener">official documentation</a> covers CDC, stateful resumable syncs, configurable connections, schema evolution, multiple catalogs, and interoperability with common query engines.</p></div>
+
+        <h2>Why open source matters here</h2>
+        <p>Open source does not automatically make a data system reliable. It does, however, give engineering teams an important foundation: the ability to inspect behavior, understand failure modes, run infrastructure in their own environment, and participate in the direction of the project.</p>
+        <p>That matters most in regulated or data-sensitive environments where residency, access, and operational boundaries cannot be delegated casually. It also matters for teams that need to tune ingestion around unusual source systems or demanding workloads.</p>
+        <p>For builders who want to evaluate the system directly, the <a href="https://olake.io/docs/getting-started/quickstart/" target="_blank" rel="noopener">OLake quickstart</a> provides a hands-on path, while the <a href="https://olake.io/docs/community/contributing/" target="_blank" rel="noopener">contributor guide</a> explains how to participate in the project.</p>
+
+        <h2>The bigger shift</h2>
+        <p>The real change is not simply moving from one connector tool to another. It is treating ingestion as an open, observable part of the lakehouse architecture. Storage, catalogs, compute, and ingestion should work as replaceable layers with clear contracts between them.</p>
+        <p>As data volumes and AI workloads grow, teams will care less about how many connector logos a platform displays and more about whether their pipelines are fast, resumable, interoperable, and operationally understandable. That is the standard an open-source reset should aim for.</p>
+
+        <div class="article-footer"><a href="blog.html">Back to all articles</a><a href="https://olake.io/docs/" target="_blank" rel="noopener">Explore OLake documentation</a></div>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap"><span>© 2026 Jay Saadana</span><span><a href="developer-gtm.html">Developer GTM</a> · <a href="case-studies.html">Case studies</a></span></footer>
+</body>
+</html>
